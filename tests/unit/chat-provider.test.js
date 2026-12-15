@@ -51,7 +51,6 @@ it("sends the official SDK request only to Groq with no OpenAI key or unsupporte
     model: "openai/gpt-oss-20b",
     max_completion_tokens: 600,
     parallel_tool_calls: false,
-    
   });
   expect(payload).not.toHaveProperty("store");
   expect(payload).not.toHaveProperty("service_tier");

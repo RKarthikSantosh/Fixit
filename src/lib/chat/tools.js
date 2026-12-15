@@ -1,4 +1,3 @@
-
 import "server-only";
 import { z } from "zod";
 import { chatServices } from "@/lib/chat/knowledge";
@@ -68,7 +67,9 @@ export async function executeChatTool(name, args, { shareBookings }) {
   }
 
   if (name === "my_bookings") {
-    z.object({ scope: z.literal("mine") }).strict().parse(args);
+    z.object({ scope: z.literal("mine") })
+      .strict()
+      .parse(args);
 
     if (!shareBookings)
       return { error: "Booking sharing is off. Enable it explicitly, or view your Dashboard." };
