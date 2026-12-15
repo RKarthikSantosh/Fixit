@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const cached = global.mongoose || (global.mongoose = { conn: null, promise: null });

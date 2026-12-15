@@ -220,7 +220,7 @@ describe("security boundaries and persistence", () => {
       "Invalid rate-limit cost",
     );
   });
-  
+
   it("chat denies anonymous/provider booking reads and requires explicit sharing", async () => {
     expect(
       (await executeChatTool("my_bookings", { scope: "mine" }, { shareBookings: false })).error,
@@ -243,7 +243,7 @@ describe("security boundaries and persistence", () => {
     await create(customer);
     await create(otherCustomer, { ...payload(), time: "13:00" });
     const result = await asUser(customer, () =>
-      executeChatTool("my_bookings", {scope:"mine"}, { shareBookings: true }),
+      executeChatTool("my_bookings", { scope: "mine" }, { shareBookings: true }),
     );
     expect(result.bookings).toHaveLength(1);
     expect(result.bookings[0].time).toBe("12:00");
